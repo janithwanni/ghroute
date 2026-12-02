@@ -237,7 +237,7 @@ download.file("https://download.geofabrik.de/asia/maldives-latest.osm.pbf", dst,
 library(ghroute)
 ## create router for the Maldives with defaults car and fastest
 router(dst, cache)
-#> [1] "Java-Object{nz.urbanek.RGH.GHRouter@6b8ca3c8}"
+#> [1] "Java-Object{nz.urbanek.RGH.GHRouter@49dc7102}"
 
 ## compute single route between two points
 rt = route(4.1731, 73.5050, 4.1760, 73.5175)

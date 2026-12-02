@@ -198,10 +198,10 @@ big <- cbind(runif(n, 4.170, 4.180), runif(n, 73.502, 73.518),   # Malé
              runif(n, 4.205, 4.225), runif(n, 73.535, 73.545))  # Hulhumalé
 system.time(route(big, silent = TRUE))
 #>    user  system elapsed 
-#>   1.004   0.016   0.308
+#>   1.916   0.017   0.593
 system.time(route(big, silent = TRUE, threads = 4))
 #>    user  system elapsed 
-#>   0.456   0.002   0.118
+#>   0.926   0.009   0.237
 ```
 
 `silent = TRUE` suppresses the warning issued when some routes cannot be
