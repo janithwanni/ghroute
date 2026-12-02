@@ -234,10 +234,10 @@ routes:</p>
 <span>             <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">4.205</span>, <span class="fl">4.225</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">73.535</span>, <span class="fl">73.545</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Hulhumalé</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu"><a href="../reference/router.html">route</a></span><span class="op">(</span><span class="va">big</span>, silent <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   1.916   0.017   0.593</span></span>
+<span><span class="co">#&gt;   1.659   0.016   0.525</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu"><a href="../reference/router.html">route</a></span><span class="op">(</span><span class="va">big</span>, silent <span class="op">=</span> <span class="cn">TRUE</span>, threads <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.926   0.009   0.237</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.603   0.007   0.158</span></span></code></pre></div>
 <p><code>silent = TRUE</code> suppresses the warning issued when some
 routes cannot be found (for example when a point is far from any
 road).</p>
