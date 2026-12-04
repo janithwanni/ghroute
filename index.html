@@ -93,7 +93,7 @@
 <h3 id="id_2-create-a-router">2. Create a router<a class="anchor" aria-label="anchor" href="#id_2-create-a-router"></a>
 </h3>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://janithwanni.github.io/ghroute/" class="external-link">ghroute</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/s-u/ghroute" class="external-link">ghroute</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/router.html">router</a></span><span class="op">(</span><span class="va">pbf</span>, <span class="st">"gh-cache-maldives"</span><span class="op">)</span></span></code></pre></div>
 <p>The first call imports the map and builds a routing graph in the cache directory, which can take a while for large maps. Later calls with the same cache directory load it almost instantly. The router becomes the default for subsequent <code><a href="reference/router.html">route()</a></code> calls.</p>
@@ -161,7 +161,7 @@
 <p>GraphHopper can need a lot of memory for large maps. Raise Java’s memory limit <strong>before</strong> Java is started, i.e. before calling <code><a href="reference/router.html">router()</a></code> or loading any other Java-based package:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>java.parameters <span class="op">=</span> <span class="st">"-Xmx8g"</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://janithwanni.github.io/ghroute/" class="external-link">ghroute</a></span><span class="op">)</span></span></code></pre></div>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/s-u/ghroute" class="external-link">ghroute</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">

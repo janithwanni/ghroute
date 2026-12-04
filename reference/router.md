@@ -18,7 +18,7 @@ router(osm.file, path = "graphhopper-cache", profiles = "car", open = TRUE,
 route(x, ...)
 # S3 method for class 'matrix'
 route(x, profile, times, alt=FALSE, output=c("matrix","sf","gh"),
-             silent=FALSE, threads=1L, router=.default(), ...)
+             silent=FALSE, threads=1L, router=.default(), avoid=NULL, ...)
 # Default S3 method
 route(x, start.lon, end.lat, end.lon, ...)
 
@@ -112,6 +112,14 @@ gh.translation(locale)
 
   object returned from the `router()` function
 
+- avoid:
+
+  optional areas the routes must not pass through: an `sf`/`sfc` object
+  of `POLYGON`/`MULTIPOLYGON` geometries (outer rings only; holes are
+  ignored), or a character string in GraphHopper's `block_area` format
+  (see Details). Every road segment touching one of the areas is
+  blocked.
+
 - name:
 
   string, name of the profile
@@ -154,6 +162,16 @@ The scalar (default) version is just a wrapper for
 R method argument consistency requirements the first argument of the
 default method is actually called `x` even though it would better be
 named `start.lat`.
+
+`avoid` routes around areas using GraphHopper's `block_area` request
+hint. As a string, shapes are separated by `";"` and each shape is
+`"lat,lon,radius"` (a circle, radius in metres), `"lat1,lon1,lat2,lon2"`
+(a box) or `"lat1,lon1,lat2,lon2,lat3,lon3,..."` (a polygon). Blocked
+routing cannot use the pre-computed contraction hierarchies, so each
+route is computed one at a time with GraphHopper's flexible solver
+(slower, `threads` is ignored). Routes whose start or end lies inside a
+blocked area, or that are cut off by one, fail like any other
+unsuccessful route.
 
 `gh.translation` loads translation from GraphHopper for a given language
 locale and return the corresponding Java object. `"en"` is always
@@ -237,7 +255,7 @@ download.file("https://download.geofabrik.de/asia/maldives-latest.osm.pbf", dst,
 library(ghroute)
 ## create router for the Maldives with defaults car and fastest
 router(dst, cache)
-#> [1] "Java-Object{nz.urbanek.RGH.GHRouter@6b8ca3c8}"
+#> [1] "Java-Object{nz.urbanek.RGH.GHRouter@49dc7102}"
 
 ## compute single route between two points
 rt = route(4.1731, 73.5050, 4.1760, 73.5175)

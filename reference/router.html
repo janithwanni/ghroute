@@ -54,7 +54,7 @@ gh.profiles lists the profiles configured for a router."></head><body>
 <span><span class="fu">route</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
 <span><span class="co"># S3 method for class 'matrix'</span></span>
 <span><span class="fu">route</span><span class="op">(</span><span class="va">x</span>, <span class="va">profile</span>, <span class="va">times</span>, alt<span class="op">=</span><span class="cn">FALSE</span>, output<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"matrix"</span>,<span class="st">"sf"</span>,<span class="st">"gh"</span><span class="op">)</span>,</span>
-<span>             silent<span class="op">=</span><span class="cn">FALSE</span>, threads<span class="op">=</span><span class="fl">1L</span>, router<span class="op">=</span><span class="fu">.default</span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span>
+<span>             silent<span class="op">=</span><span class="cn">FALSE</span>, threads<span class="op">=</span><span class="fl">1L</span>, router<span class="op">=</span><span class="fu">.default</span><span class="op">(</span><span class="op">)</span>, avoid<span class="op">=</span><span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
 <span><span class="co"># Default S3 method</span></span>
 <span><span class="fu">route</span><span class="op">(</span><span class="va">x</span>, <span class="va">start.lon</span>, <span class="va">end.lat</span>, <span class="va">end.lon</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
@@ -133,6 +133,13 @@ gh.profiles lists the profiles configured for a router."></head><body>
   <dt id="arg-router">router<a class="anchor" aria-label="anchor" href="#arg-router"></a></dt>
 <dd><p>object returned from the <code>router()</code> function</p></dd>
 
+  <dt id="arg-avoid">avoid<a class="anchor" aria-label="anchor" href="#arg-avoid"></a></dt>
+<dd><p>optional areas the routes must not pass through: an
+    <code>sf</code>/<code>sfc</code> object of <code>POLYGON</code>/<code>MULTIPOLYGON</code>
+    geometries (outer rings only; holes are ignored), or a character
+    string in GraphHopper's <code>block_area</code> format (see Details).
+    Every road segment touching one of the areas is blocked.</p></dd>
+
   <dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
 <dd><p>string, name of the profile</p></dd>
 
@@ -168,6 +175,16 @@ the result.</p>
 Note that due to R method argument consistency requirements the first
 argument of the default method is actually called <code>x</code> even though
 it would better be named <code>start.lat</code>.</p>
+<p><code>avoid</code> routes around areas using GraphHopper's <code>block_area</code>
+request hint. As a string, shapes are separated by <code>";"</code> and each
+shape is <code>"lat,lon,radius"</code> (a circle, radius in metres),
+<code>"lat1,lon1,lat2,lon2"</code> (a box) or
+<code>"lat1,lon1,lat2,lon2,lat3,lon3,..."</code> (a polygon). Blocked routing
+cannot use the pre-computed contraction hierarchies, so each route is
+computed one at a time with GraphHopper's flexible solver (slower,
+<code>threads</code> is ignored). Routes whose start or end lies inside a
+blocked area, or that are cut off by one, fail like any other
+unsuccessful route.</p>
 <p><code>gh.translation</code> loads translation from GraphHopper for
 a given language locale and return the corresponding Java object.
 <code>"en"</code> is always guaranteed to exist, others depend on the
@@ -244,10 +261,10 @@ are also automatically added to the contraction hierarchies
 <span class="r-in"><span><span class="co">## download OSM map of the Maldives</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html" class="external-link">download.file</a></span><span class="op">(</span><span class="st">"https://download.geofabrik.de/asia/maldives-latest.osm.pbf"</span>, <span class="va">dst</span>, mode<span class="op">=</span><span class="st">"wb"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://janithwanni.github.io/ghroute/" class="external-link">ghroute</a></span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/s-u/ghroute" class="external-link">ghroute</a></span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co">## create router for the Maldives with defaults car and fastest</span></span></span>
 <span class="r-in"><span><span class="fu">router</span><span class="op">(</span><span class="va">dst</span>, <span class="va">cache</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Java-Object{nz.urbanek.RGH.GHRouter@6b8ca3c8}"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Java-Object{nz.urbanek.RGH.GHRouter@49dc7102}"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## compute single route between two points</span></span></span>
 <span class="r-in"><span><span class="va">rt</span> <span class="op">=</span> <span class="fu">route</span><span class="op">(</span><span class="fl">4.1731</span>, <span class="fl">73.5050</span>, <span class="fl">4.1760</span>, <span class="fl">73.5175</span><span class="op">)</span></span></span>
